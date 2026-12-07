@@ -1,0 +1,110 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "Women's sneaker (anonymised example)",
+  "sku": "var_example_sneaker_37",
+  "size": {
+    "@type": "SizeSpecification",
+    "name": "37",
+    "sizeSystem": "https://schema.org/WearableSizeSystemEurope",
+    "hasMeasurement": [
+      {
+        "@type": "QuantitativeValue",
+        "valueReference": "https://schema.org/WearableMeasurementLength",
+        "value": 240.9,
+        "unitCode": "MMT",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "location",
+            "value": "internal"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "length type",
+            "value": "functional"
+          },
+          {
+            "@type": "PropertyValue",
+            "propertyID": "ai.vsize.shopping.fit",
+            "name": "field",
+            "value": "functional_length_mm"
+          }
+        ]
+      },
+      {
+        "@type": "QuantitativeValue",
+        "valueReference": "https://schema.org/WearableMeasurementWidth",
+        "value": 84.6,
+        "unitCode": "MMT",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "location",
+            "value": "internal"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "zone",
+            "value": "ball"
+          },
+          {
+            "@type": "PropertyValue",
+            "propertyID": "ai.vsize.shopping.fit",
+            "name": "field",
+            "value": "ball_width_mm"
+          }
+        ]
+      },
+      {
+        "@type": "QuantitativeValue",
+        "name": "ball girth (internal)",
+        "value": 230.0,
+        "unitCode": "MMT",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "location",
+            "value": "internal"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "zone",
+            "value": "ball"
+          },
+          {
+            "@type": "PropertyValue",
+            "propertyID": "ai.vsize.shopping.fit",
+            "name": "field",
+            "value": "ball_girth_mm"
+          }
+        ]
+      },
+      {
+        "@type": "QuantitativeValue",
+        "valueReference": "https://schema.org/WearableMeasurementWidth",
+        "value": 59.8,
+        "unitCode": "MMT",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "location",
+            "value": "internal"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "zone",
+            "value": "heel"
+          },
+          {
+            "@type": "PropertyValue",
+            "propertyID": "ai.vsize.shopping.fit",
+            "name": "field",
+            "value": "heel_width_mm"
+          }
+        ]
+      }
+    ]
+  },
+  "description": "Real measurements of a production last, published with brand, model and last identifiers removed."
+}

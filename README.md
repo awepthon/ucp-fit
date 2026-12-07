@@ -1,6 +1,6 @@
 # Fit Extension for UCP
 
-**`ai.vsize.shopping.fit`** · Draft 1 · November 2026
+**`ai.vsize.shopping.fit`** · Draft 2 · December 2026
 
 A vendor-namespace extension to the [Universal Commerce Protocol](https://github.com/Universal-Commerce-Protocol/ucp)
 that makes footwear fit a **measurable property** of a catalog variant.
@@ -17,7 +17,9 @@ compute with. This extension adds three things:
    confidence. `unknown` is a valid verdict.
 
 Field names follow the existing vocabulary: ISO 19409 and ISO 19410-1 for the inside of the shoe,
-ISO 7250 and Mondopoint (ISO 9407) for the foot.
+ISO 7250 and Mondopoint (ISO 9407) for the foot. Every field is mapped to schema.org
+`SizeSpecification` where a term exists, so the data fits what search and merchant platforms
+already read. See [`mapping/schema-org.md`](mapping/schema-org.md).
 
 ## Where things live
 
@@ -25,6 +27,7 @@ ISO 7250 and Mondopoint (ISO 9407) for the foot.
 |---|---|---|
 | Schema | [`schemas/fit.json`](schemas/fit.json) | https://vsize.ai/ucp/schemas/fit.json |
 | Specification | [`spec/index.html`](spec/index.html) | https://vsize.ai/ucp/fit |
+| schema.org mapping | [`mapping/schema-org.md`](mapping/schema-org.md) | |
 | Examples | [`examples/`](examples/) | |
 | Discussion | | https://github.com/Universal-Commerce-Protocol/ucp/discussions/1027 |
 | Background | | https://vsize.ai/insights-fit-extension.html |
@@ -51,6 +54,8 @@ open issues or pull requests.
 2. May `foot_profile` travel in catalog `context`, or does buyer measurement data need its own
    consent path, like identity linking?
 3. May `vocabulary` reference an externally governed, paid standard such as ISO 19409?
+4. Should footwear measurement terms be added to schema.org and the GS1 Web Vocabulary, so that
+   UCP carries an open vocabulary rather than defining its own?
 
 ## Path
 

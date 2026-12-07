@@ -1,0 +1,36 @@
+{
+  "id": "var_example_boot_41",
+  "title": "Example boot, EU 41",
+  "description": "Illustrative values. Shows a variant whose dimensions were graded from a measured EU 39 of the same last rather than measured at EU 41.",
+  "price": 149900,
+  "options": [
+    {
+      "name": "Size",
+      "value": "EU 41"
+    }
+  ],
+  "fit": {
+    "internal_dimensions": {
+      "size": {
+        "label": "41",
+        "system": "EU"
+      },
+      "functional_length_mm": 266.0,
+      "ball_width_mm": 91.0,
+      "ball_girth_mm": 246.0,
+      "instep_girth_mm": 255.0,
+      "heel_width_mm": 62.0,
+      "tolerance_mm": 3.0,
+      "source": "last_measured",
+      "derivation": {
+        "graded_from": {
+          "label": "39",
+          "system": "EU"
+        },
+        "basis": "unspecified"
+      },
+      "vocabulary": "ISO 19409:2022 / ISO 19410-1:2022",
+      "last_reference": "last_b2"
+    }
+  }
+}

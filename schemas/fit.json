@@ -2,10 +2,14 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://vsize.ai/ucp/schemas/fit.json",
   "name": "ai.vsize.shopping.fit",
-  "title": "Fit Extension (draft)",
-  "description": "Extends Catalog Search and Catalog Lookup with measurable footwear fit. A variant carries its internal dimensions; the buyer may supply a consented foot profile in request context; when both are present the variant also carries a zone-by-zone fit assessment with an explicit confidence. Fit is a comparison between two measurements, not a summary of reviews. Draft, vendor namespace; see spec for status.",
+  "title": "Fit Extension (draft 2)",
+  "version": "draft-2",
+  "description": "Extends Catalog Search and Catalog Lookup with measurable footwear fit. A variant carries its internal dimensions; the buyer may supply a consented foot profile in request context; when both are present the variant also carries a zone-by-zone fit assessment with an explicit confidence. Fit is a comparison between two measurements, not a summary of reviews. Draft 2, vendor namespace. Field meanings are mapped to schema.org SizeSpecification where a term exists (see x-schemaorg annotations and mapping/schema-org.md). See spec for status.",
   "spec": "https://vsize.ai/ucp/fit",
-  "extends": ["dev.ucp.shopping.catalog.search", "dev.ucp.shopping.catalog.lookup"],
+  "extends": [
+    "dev.ucp.shopping.catalog.search",
+    "dev.ucp.shopping.catalog.lookup"
+  ],
   "$defs": {
     "mm": {
       "type": "number",
@@ -18,7 +22,12 @@
     },
     "dimension_source": {
       "type": "string",
-      "enum": ["last_measured", "last_derived", "in_shoe_measured", "estimated"],
+      "enum": [
+        "last_measured",
+        "last_derived",
+        "in_shoe_measured",
+        "estimated"
+      ],
       "description": "Provenance of the internal dimensions. `last_measured`: the last was measured directly. `last_derived`: derived from the last and the shoe's construction. `in_shoe_measured`: measured inside the finished shoe. `estimated`: inferred without direct measurement. Agents SHOULD treat `estimated` differently from the other three."
     },
     "internal_dimensions": {
@@ -26,39 +35,93 @@
       "title": "Internal Dimensions",
       "description": "Dimensions of the space inside the shoe for this variant, in millimetres. Field names follow the last and in-shoe measurement vocabulary of ISO 19409 and ISO 19410-1 where a corresponding term exists. All fields except `functional_length_mm`, `tolerance_mm` and `source` are optional; a Business publishes what it can measure.",
       "additionalProperties": true,
-      "required": ["functional_length_mm", "tolerance_mm", "source"],
+      "required": [
+        "functional_length_mm",
+        "tolerance_mm",
+        "source"
+      ],
       "properties": {
+        "size": {
+          "$ref": "#/$defs/size_reference",
+          "description": "The size these dimensions describe. Optional when the variant already carries an unambiguous size option."
+        },
         "functional_length_mm": {
           "$ref": "#/$defs/mm",
-          "description": "Usable internal length from heel to the point the longest toe is intended to reach, excluding design allowance at the toe."
+          "description": "Usable internal length from heel to the point the longest toe is intended to reach, excluding design allowance at the toe.",
+          "x-schemaorg": {
+            "property": "SizeSpecification.hasMeasurement",
+            "valueReference": "https://schema.org/WearableMeasurementLength",
+            "status": "approximate",
+            "note": "Existing term does not distinguish internal from external length, nor functional from total. Qualify as internal, functional (ISO 19409)."
+          }
         },
         "total_length_mm": {
           "$ref": "#/$defs/mm",
-          "description": "Total internal length including design allowance at the toe."
+          "description": "Total internal length including design allowance at the toe.",
+          "x-schemaorg": {
+            "property": "SizeSpecification.hasMeasurement",
+            "valueReference": "https://schema.org/WearableMeasurementLength",
+            "status": "approximate",
+            "note": "Qualify as internal, total."
+          }
         },
         "ball_width_mm": {
           "$ref": "#/$defs/mm",
-          "description": "Internal width across the ball (metatarsal heads)."
+          "description": "Internal width across the ball (metatarsal heads).",
+          "x-schemaorg": {
+            "property": "SizeSpecification.hasMeasurement",
+            "valueReference": "https://schema.org/WearableMeasurementWidth",
+            "status": "approximate",
+            "note": "schema.org defines this as width, for example of shoes, but not where it is taken or whether internal. Qualify zone: ball, internal."
+          }
         },
         "ball_girth_mm": {
           "$ref": "#/$defs/mm",
-          "description": "Internal girth around the ball."
+          "description": "Internal girth around the ball.",
+          "x-schemaorg": {
+            "property": "SizeSpecification.hasMeasurement",
+            "status": "missing",
+            "note": "No girth member in WearableMeasurementTypeEnumeration. Proposed: a footwear girth term, qualified by zone."
+          }
         },
         "instep_girth_mm": {
           "$ref": "#/$defs/mm",
-          "description": "Internal girth around the instep."
+          "description": "Internal girth around the instep.",
+          "x-schemaorg": {
+            "property": "SizeSpecification.hasMeasurement",
+            "status": "missing",
+            "note": "As ball girth; zone: instep."
+          }
         },
         "heel_width_mm": {
           "$ref": "#/$defs/mm",
-          "description": "Internal width across the heel seat."
+          "description": "Internal width across the heel seat.",
+          "x-schemaorg": {
+            "property": "SizeSpecification.hasMeasurement",
+            "valueReference": "https://schema.org/WearableMeasurementWidth",
+            "status": "approximate",
+            "note": "Qualify zone: heel seat, internal."
+          }
         },
         "toe_height_mm": {
           "$ref": "#/$defs/mm",
-          "description": "Internal height at the toe box."
+          "description": "Internal height at the toe box.",
+          "x-schemaorg": {
+            "property": "SizeSpecification.hasMeasurement",
+            "valueReference": "https://schema.org/WearableMeasurementHeight",
+            "status": "approximate",
+            "note": "Qualify zone: toe box, internal."
+          }
         },
         "heel_height_mm": {
           "$ref": "#/$defs/mm",
-          "description": "Heel height of the shoe, which affects how the foot sits in the other zones."
+          "description": "Heel height of the shoe, which affects how the foot sits in the other zones.",
+          "x-schemaorg": {
+            "property": "SizeSpecification.hasMeasurement",
+            "valueReference": "https://schema.org/WearableMeasurementHeight",
+            "status": "exact",
+            "note": "schema.org gives the heel height of a shoe as its example."
+          }
         },
         "tolerance_mm": {
           "$ref": "#/$defs/mm",
@@ -66,6 +129,9 @@
         },
         "source": {
           "$ref": "#/$defs/dimension_source"
+        },
+        "derivation": {
+          "$ref": "#/$defs/derivation"
         },
         "vocabulary": {
           "type": "string",
@@ -82,51 +148,93 @@
       "title": "Foot Measurement",
       "description": "Measurements of one foot, in millimetres. Field names follow ISO 7250 basic body measurements and the Mondopoint convention (ISO 9407) where a corresponding term exists. Supplied by the buyer side; provisional and non-identifying on its own.",
       "additionalProperties": true,
-      "required": ["side", "length_mm"],
+      "required": [
+        "side",
+        "length_mm"
+      ],
       "properties": {
         "side": {
           "type": "string",
-          "enum": ["left", "right"],
+          "enum": [
+            "left",
+            "right"
+          ],
           "description": "Which foot."
         },
         "length_mm": {
           "$ref": "#/$defs/mm",
-          "description": "Foot length, heel to longest toe."
+          "description": "Foot length, heel to longest toe.",
+          "x-schemaorg": {
+            "property": "Person body measurement (BodyMeasurementTypeEnumeration)",
+            "valueReference": "https://schema.org/BodyMeasurementFoot",
+            "status": "exact",
+            "note": "Foot length, most prominent toe to most prominent part of the heel."
+          }
         },
         "ball_width_mm": {
           "$ref": "#/$defs/mm",
-          "description": "Foot width across the ball."
+          "description": "Foot width across the ball.",
+          "x-schemaorg": {
+            "property": "Person body measurement (BodyMeasurementTypeEnumeration)",
+            "status": "missing",
+            "note": "No member for foot ball width. Proposed addition to BodyMeasurementTypeEnumeration."
+          }
         },
         "ball_girth_mm": {
           "$ref": "#/$defs/mm",
-          "description": "Girth around the ball."
+          "description": "Girth around the ball.",
+          "x-schemaorg": {
+            "property": "Person body measurement (BodyMeasurementTypeEnumeration)",
+            "status": "missing",
+            "note": "No member for foot ball girth. Proposed addition to BodyMeasurementTypeEnumeration."
+          }
         },
         "instep_girth_mm": {
           "$ref": "#/$defs/mm",
-          "description": "Girth around the instep."
+          "description": "Girth around the instep.",
+          "x-schemaorg": {
+            "property": "Person body measurement (BodyMeasurementTypeEnumeration)",
+            "status": "missing",
+            "note": "No member for foot instep girth. Proposed addition to BodyMeasurementTypeEnumeration."
+          }
         },
         "heel_width_mm": {
           "$ref": "#/$defs/mm",
-          "description": "Width across the heel."
+          "description": "Width across the heel.",
+          "x-schemaorg": {
+            "property": "Person body measurement (BodyMeasurementTypeEnumeration)",
+            "status": "missing",
+            "note": "No member for foot heel width. Proposed addition to BodyMeasurementTypeEnumeration."
+          }
         },
         "toe_height_mm": {
           "$ref": "#/$defs/mm",
-          "description": "Height of the toes above the standing surface."
+          "description": "Height of the toes above the standing surface.",
+          "x-schemaorg": {
+            "property": "Person body measurement (BodyMeasurementTypeEnumeration)",
+            "status": "missing",
+            "note": "No member for foot toe height. Proposed addition to BodyMeasurementTypeEnumeration."
+          }
         }
       }
     },
     "foot_profile": {
       "type": "object",
       "title": "Foot Profile",
-      "description": "A buyer's consented foot measurements, supplied per request in catalog `context`. The profile belongs to the buyer. A Business MUST NOT persist it beyond the request without separate, explicit consent, and MUST NOT use it to identify the buyer.",
+      "description": "A buyer's consented foot measurements, supplied per request in catalog `context`. The profile belongs to the buyer. A Business MUST NOT persist it beyond the request without separate, explicit consent, and MUST NOT use it to identify the buyer. Note: schema.org suggestedMeasurement describes the range of bodies a product suits; it is not a carrier for an individual buyer's measurements, which stay in request context.",
       "additionalProperties": true,
-      "required": ["feet", "consent"],
+      "required": [
+        "feet",
+        "consent"
+      ],
       "properties": {
         "feet": {
           "type": "array",
           "minItems": 1,
           "maxItems": 2,
-          "items": { "$ref": "#/$defs/foot_measurement" },
+          "items": {
+            "$ref": "#/$defs/foot_measurement"
+          },
           "description": "One entry per foot. Feet differ; agents SHOULD send both when available."
         },
         "measurement_method": {
@@ -151,7 +259,13 @@
     },
     "fit_verdict": {
       "type": "string",
-      "enum": ["good", "snug", "tight", "loose", "unknown"],
+      "enum": [
+        "good",
+        "snug",
+        "tight",
+        "loose",
+        "unknown"
+      ],
       "description": "Assessment of fit. `unknown` is a valid and expected value when data is insufficient; an assessor MUST NOT guess."
     },
     "zone_assessment": {
@@ -159,7 +273,10 @@
       "title": "Zone Assessment",
       "description": "Fit in one zone of the foot.",
       "additionalProperties": true,
-      "required": ["zone", "verdict"],
+      "required": [
+        "zone",
+        "verdict"
+      ],
       "properties": {
         "zone": {
           "type": "string",
@@ -169,7 +286,9 @@
           "$ref": "#/$defs/signed_mm",
           "description": "Shoe minus foot in this zone, after any assessor-specific allowance."
         },
-        "verdict": { "$ref": "#/$defs/fit_verdict" },
+        "verdict": {
+          "$ref": "#/$defs/fit_verdict"
+        },
         "confidence": {
           "type": "number",
           "minimum": 0,
@@ -183,9 +302,15 @@
       "title": "Fit Assessment",
       "description": "Comparison of a foot profile with a variant's internal dimensions. Returned only when both are available. Indicative for the buyer; the agent decides how to act on it.",
       "additionalProperties": true,
-      "required": ["overall", "confidence", "assessed_by"],
+      "required": [
+        "overall",
+        "confidence",
+        "assessed_by"
+      ],
       "properties": {
-        "overall": { "$ref": "#/$defs/fit_verdict" },
+        "overall": {
+          "$ref": "#/$defs/fit_verdict"
+        },
         "confidence": {
           "type": "number",
           "minimum": 0,
@@ -194,12 +319,18 @@
         },
         "foot_side": {
           "type": "string",
-          "enum": ["left", "right", "both"],
+          "enum": [
+            "left",
+            "right",
+            "both"
+          ],
           "description": "Which foot the assessment refers to. When both were supplied, assessors SHOULD assess the larger foot or report `both` with the limiting zone."
         },
         "zones": {
           "type": "array",
-          "items": { "$ref": "#/$defs/zone_assessment" },
+          "items": {
+            "$ref": "#/$defs/zone_assessment"
+          },
           "description": "Zone-by-zone breakdown."
         },
         "limiting_zone": {
@@ -222,7 +353,9 @@
       "description": "Fit information on a catalog variant.",
       "additionalProperties": true,
       "properties": {
-        "internal_dimensions": { "$ref": "#/$defs/internal_dimensions" },
+        "internal_dimensions": {
+          "$ref": "#/$defs/internal_dimensions"
+        },
         "fit_assessment": {
           "$ref": "#/$defs/fit_assessment",
           "description": "Present only when the request carried a `foot_profile` and the assessor could compare."
@@ -232,11 +365,15 @@
     "fit_context": {
       "description": "Catalog context extended with an optional foot profile.",
       "allOf": [
-        { "$ref": "https://ucp.dev/schemas/common/types/context.json" },
+        {
+          "$ref": "https://ucp.dev/schemas/common/types/context.json"
+        },
         {
           "type": "object",
           "properties": {
-            "foot_profile": { "$ref": "#/$defs/foot_profile" }
+            "foot_profile": {
+              "$ref": "#/$defs/foot_profile"
+            }
           }
         }
       ]
@@ -244,11 +381,15 @@
     "fit_variant": {
       "description": "A catalog variant with fit.",
       "allOf": [
-        { "$ref": "https://ucp.dev/schemas/shopping/types/variant.json" },
+        {
+          "$ref": "https://ucp.dev/schemas/shopping/types/variant.json"
+        },
         {
           "type": "object",
           "properties": {
-            "fit": { "$ref": "#/$defs/fit" }
+            "fit": {
+              "$ref": "#/$defs/fit"
+            }
           }
         }
       ]
@@ -256,13 +397,17 @@
     "fit_product": {
       "description": "A catalog product whose variants carry fit.",
       "allOf": [
-        { "$ref": "https://ucp.dev/schemas/shopping/types/product.json" },
+        {
+          "$ref": "https://ucp.dev/schemas/shopping/types/product.json"
+        },
         {
           "type": "object",
           "properties": {
             "variants": {
               "type": "array",
-              "items": { "$ref": "#/$defs/fit_variant" }
+              "items": {
+                "$ref": "#/$defs/fit_variant"
+              }
             }
           }
         }
@@ -270,24 +415,32 @@
     },
     "fit_search_request": {
       "allOf": [
-        { "$ref": "https://ucp.dev/schemas/shopping/catalog_search.json#/$defs/search_request" },
+        {
+          "$ref": "https://ucp.dev/schemas/shopping/catalog_search.json#/$defs/search_request"
+        },
         {
           "type": "object",
           "properties": {
-            "context": { "$ref": "#/$defs/fit_context" }
+            "context": {
+              "$ref": "#/$defs/fit_context"
+            }
           }
         }
       ]
     },
     "fit_search_response": {
       "allOf": [
-        { "$ref": "https://ucp.dev/schemas/shopping/catalog_search.json#/$defs/search_response" },
+        {
+          "$ref": "https://ucp.dev/schemas/shopping/catalog_search.json#/$defs/search_response"
+        },
         {
           "type": "object",
           "properties": {
             "products": {
               "type": "array",
-              "items": { "$ref": "#/$defs/fit_product" }
+              "items": {
+                "$ref": "#/$defs/fit_product"
+              }
             }
           }
         }
@@ -295,24 +448,32 @@
     },
     "fit_lookup_request": {
       "allOf": [
-        { "$ref": "https://ucp.dev/schemas/shopping/catalog_lookup.json#/$defs/lookup_request" },
+        {
+          "$ref": "https://ucp.dev/schemas/shopping/catalog_lookup.json#/$defs/lookup_request"
+        },
         {
           "type": "object",
           "properties": {
-            "context": { "$ref": "#/$defs/fit_context" }
+            "context": {
+              "$ref": "#/$defs/fit_context"
+            }
           }
         }
       ]
     },
     "fit_lookup_response": {
       "allOf": [
-        { "$ref": "https://ucp.dev/schemas/shopping/catalog_lookup.json#/$defs/lookup_response" },
+        {
+          "$ref": "https://ucp.dev/schemas/shopping/catalog_lookup.json#/$defs/lookup_response"
+        },
         {
           "type": "object",
           "properties": {
             "products": {
               "type": "array",
-              "items": { "$ref": "#/$defs/fit_product" }
+              "items": {
+                "$ref": "#/$defs/fit_product"
+              }
             }
           }
         }
@@ -321,15 +482,71 @@
     "dev.ucp.shopping.catalog.search": {
       "description": "Catalog search composition with fit (extends dev.ucp.shopping.catalog.search).",
       "$defs": {
-        "search_request": { "$ref": "#/$defs/fit_search_request" },
-        "search_response": { "$ref": "#/$defs/fit_search_response" }
+        "search_request": {
+          "$ref": "#/$defs/fit_search_request"
+        },
+        "search_response": {
+          "$ref": "#/$defs/fit_search_response"
+        }
       }
     },
     "dev.ucp.shopping.catalog.lookup": {
       "description": "Catalog lookup composition with fit (extends dev.ucp.shopping.catalog.lookup).",
       "$defs": {
-        "lookup_request": { "$ref": "#/$defs/fit_lookup_request" },
-        "lookup_response": { "$ref": "#/$defs/fit_lookup_response" }
+        "lookup_request": {
+          "$ref": "#/$defs/fit_lookup_request"
+        },
+        "lookup_response": {
+          "$ref": "#/$defs/fit_lookup_response"
+        }
+      }
+    },
+    "size_reference": {
+      "type": "object",
+      "title": "Size Reference",
+      "description": "A size label in a named size system. Mirrors schema.org SizeSpecification name and sizeSystem.",
+      "additionalProperties": true,
+      "required": [
+        "label",
+        "system"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "Size label as sold, e.g. '40'."
+        },
+        "system": {
+          "type": "string",
+          "description": "Size system. Well-known values: EU, UK, US, Mondopoint (ISO 9407). Other values MAY be used. Corresponds to schema.org sizeSystem (WearableSizeSystemEnumeration)."
+        }
+      },
+      "x-schemaorg": {
+        "property": "Product.size (SizeSpecification name + sizeSystem)",
+        "status": "exact"
+      }
+    },
+    "derivation": {
+      "type": "object",
+      "title": "Derivation",
+      "description": "Present when the dimensions of this size were computed from another size of the same last, rather than measured at this size. Lets an agent distinguish a measured size from a graded one. Describes that a value was graded, never how.",
+      "additionalProperties": true,
+      "required": [
+        "graded_from"
+      ],
+      "properties": {
+        "graded_from": {
+          "$ref": "#/$defs/size_reference",
+          "description": "The reference size that was measured."
+        },
+        "basis": {
+          "type": "string",
+          "enum": [
+            "standard_grading",
+            "measured_rates",
+            "unspecified"
+          ],
+          "description": "`standard_grading`: grading rules of a published sizing standard or the last maker. `measured_rates`: rates observed across measured sizes. `unspecified`: not disclosed."
+        }
       }
     }
   }

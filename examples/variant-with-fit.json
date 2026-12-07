@@ -1,21 +1,30 @@
 {
-  "id": "var_sageston_40",
-  "title": "Sageston Sneaker, EU 40",
-  "description": "Example catalog variant carrying internal dimensions.",
+  "id": "var_example_sneaker_37",
+  "title": "Women's sneaker, EU 37",
+  "description": "Example catalog variant carrying internal dimensions. Values are real measurements of a production last (medium classic last type), published with brand, model and last identifiers removed.",
   "price": 129900,
-  "options": [{ "name": "Size", "value": "EU 40" }],
+  "options": [
+    {
+      "name": "Size",
+      "value": "EU 37"
+    }
+  ],
   "fit": {
     "internal_dimensions": {
-      "functional_length_mm": 257.0,
-      "ball_width_mm": 92.5,
-      "ball_girth_mm": 238.0,
-      "instep_girth_mm": 244.0,
-      "heel_width_mm": 63.0,
-      "toe_height_mm": 27.5,
+      "size": {
+        "label": "37",
+        "system": "EU"
+      },
+      "functional_length_mm": 240.9,
+      "total_length_mm": 249.9,
+      "ball_width_mm": 84.6,
+      "ball_girth_mm": 230.0,
+      "instep_girth_mm": 244.9,
+      "heel_width_mm": 59.8,
       "tolerance_mm": 2.0,
-      "source": "last_derived",
+      "source": "last_measured",
       "vocabulary": "ISO 19409:2022 / ISO 19410-1:2022",
-      "last_reference": "last_7f3a"
+      "last_reference": "last_a1"
     }
   }
 }

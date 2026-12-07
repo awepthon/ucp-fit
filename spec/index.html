@@ -227,13 +227,13 @@ body { background: var(--limestone, #EBE8E2); font-family: var(--sans, 'Jost'), 
 
 <header class="art-head">
   <div class="art-inner">
-    <div class="section-label">Specification · Draft 1</div>
+    <div class="section-label">Specification · Draft 2</div>
     <h1>Fit Extension <em>for UCP</em></h1>
     <p class="art-standfirst">A vendor-namespace extension that makes footwear fit a measurable property of a catalog variant.</p>
     <div class="art-byline">
       <span>ai.vsize.shopping.fit</span>
       <span class="sep">·</span>
-      <span>November 2026</span>
+      <span>December 2026</span>
       <span class="sep">·</span>
       <span>Apache 2.0</span>
     </div>
@@ -248,7 +248,8 @@ body { background: var(--limestone, #EBE8E2); font-family: var(--sans, 'Jost'), 
       Schema &nbsp;<a href="https://vsize.ai/ucp/schemas/fit.json">https://vsize.ai/ucp/schemas/fit.json</a><br>
       Extends &nbsp;<code>dev.ucp.shopping.catalog.search</code>, <code>dev.ucp.shopping.catalog.lookup</code><br>
       Discussion &nbsp;<a href="https://github.com/Universal-Commerce-Protocol/ucp/discussions/1027">UCP #1027</a><br>
-      Background &nbsp;<a href="/insights-fit-extension.html">The missing floor, drafted</a>
+      Background &nbsp;<a href="/insights-fit-extension.html">The missing floor, drafted</a><br>
+      schema.org mapping &nbsp;<a href="https://github.com/awepthon/ucp-fit/blob/main/mapping/schema-org.md">mapping/schema-org.md</a>
     </p>
 
     <h2>Purpose</h2>
@@ -260,25 +261,27 @@ body { background: var(--limestone, #EBE8E2); font-family: var(--sans, 'Jost'), 
       <li><span class="term">Millimetres</span>All values in millimetres. Every dimension has a tolerance and a source.</li>
       <li><span class="term">Uncertainty</span>Every assessment has a confidence. <code>unknown</code> is a valid verdict; an assessor must not guess.</li>
       <li><span class="term">Consent</span>The foot profile belongs to the buyer, is supplied per request, and is not stored by the business without separate consent.</li>
-      <li><span class="term">Vocabulary</span>Field names follow ISO 19409 and ISO 19410-1 for the inside of the shoe, ISO 7250 and Mondopoint (ISO 9407) for the foot.</li>
+      <li><span class="term">Vocabulary</span>Field names follow ISO 19409 and ISO 19410-1 for the inside of the shoe, ISO 7250 and Mondopoint (ISO 9407) for the foot. Each field is mapped to schema.org <code>SizeSpecification</code> where a term exists.</li>
       <li><span class="term">Exclusions</span>No reviews, no return statistics, no size conversion (ISO 19407 covers that).</li>
     </ul>
 
     <h2>1. The variant carries its <em>internal dimensions</em></h2>
 <pre><code>"fit": {
   "internal_dimensions": {
-    "functional_length_mm": 257.0,
-    "ball_width_mm": 92.5,
-    "ball_girth_mm": 238.0,
-    "instep_girth_mm": 244.0,
-    "heel_width_mm": 63.0,
-    "toe_height_mm": 27.5,
+    "size": { "label": "37", "system": "EU" },
+    "functional_length_mm": 240.9,
+    "total_length_mm": 249.9,
+    "ball_width_mm": 84.6,
+    "ball_girth_mm": 230.0,
+    "instep_girth_mm": 244.9,
+    "heel_width_mm": 59.8,
     "tolerance_mm": 2.0,
-    "source": "last_derived",
+    "source": "last_measured",
     "vocabulary": "ISO 19409:2022 / ISO 19410-1:2022",
     "last_reference": "opaque-id"
   }
 }</code></pre>
+    <p>The dimensions above are real measurements of a production last (EU 37, medium classic last type), published with brand, model and last identifiers removed.</p>
     <table>
       <tr><th>Field</th><th>Meaning</th></tr>
       <tr><td><code>functional_length_mm</code></td><td>Usable internal length, heel to where the longest toe is meant to reach. Required.</td></tr>
@@ -289,6 +292,8 @@ body { background: var(--limestone, #EBE8E2); font-family: var(--sans, 'Jost'), 
       <tr><td><code>tolerance_mm</code></td><td>Measurement uncertainty. Required.</td></tr>
       <tr><td><code>source</code></td><td>One of <code>last_measured</code>, <code>last_derived</code>, <code>in_shoe_measured</code>, <code>estimated</code>. Required.</td></tr>
       <tr><td><code>last_reference</code></td><td>Opaque id of the last, so an agent can see that two variants share one.</td></tr>
+      <tr><td><code>size</code></td><td>The size these dimensions describe: <code>label</code> and <code>system</code> (EU, UK, US, Mondopoint). Mirrors schema.org <code>SizeSpecification</code>.</td></tr>
+      <tr><td><code>derivation</code></td><td>Present when the values were graded from another measured size of the same last: <code>graded_from</code> and optional <code>basis</code> (<code>standard_grading</code>, <code>measured_rates</code>, <code>unspecified</code>). Says that a value was graded, never how.</td></tr>
     </table>
 
     <h2>2. The buyer supplies a <em>foot profile</em>, with consent</h2>
@@ -296,8 +301,8 @@ body { background: var(--limestone, #EBE8E2); font-family: var(--sans, 'Jost'), 
 <pre><code>"context": {
   "foot_profile": {
     "feet": [
-      { "side": "left",  "length_mm": 251.0, "ball_width_mm": 94.0, "ball_girth_mm": 236.0, "instep_girth_mm": 241.0, "heel_width_mm": 62.0 },
-      { "side": "right", "length_mm": 254.5, "ball_width_mm": 95.0, "ball_girth_mm": 238.0, "instep_girth_mm": 243.0, "heel_width_mm": 62.5 }
+      { "side": "left",  "length_mm": 231.5, "ball_width_mm": 89.0, "ball_girth_mm": 226.0, "instep_girth_mm": 238.0, "heel_width_mm": 60.0 },
+      { "side": "right", "length_mm": 233.0, "ball_width_mm": 90.0, "ball_girth_mm": 228.0, "instep_girth_mm": 240.0, "heel_width_mm": 60.5 }
     ],
     "measurement_method": "phone_scan",
     "measured_at": "2026-10-20",
@@ -322,10 +327,23 @@ body { background: var(--limestone, #EBE8E2); font-family: var(--sans, 'Jost'), 
     ],
     "limiting_zone": "ball",
     "assessed_by": "ai.vsize",
-    "method": "geometric comparison, last-derived dimensions"
+    "method": "geometric comparison, last-measured dimensions"
   }
 }</code></pre>
     <p><code>overall</code> and each zone <code>verdict</code> are one of <code>good</code>, <code>snug</code>, <code>tight</code>, <code>loose</code>, <code>unknown</code>. <code>confidence</code> and <code>assessed_by</code> are required, so an agent always knows how sure the assessment is and who made it.</p>
+
+    <h2>4. Relation to <em>schema.org</em></h2>
+    <p>schema.org already has a place for this: <code>Product.size</code> takes a <code>SizeSpecification</code> with a size label, a size system and <code>hasMeasurement</code>, typed by <code>WearableMeasurementTypeEnumeration</code>. Google Merchant Center reads <code>SizeSpecification</code> today. Every field in the schema carries an <code>x-schemaorg</code> annotation saying which term it corresponds to, and whether the match is exact, approximate or missing.</p>
+    <table>
+      <tr><th>Field</th><th>schema.org</th><th>Match</th></tr>
+      <tr><td><code>heel_height_mm</code></td><td><code>WearableMeasurementHeight</code></td><td>exact</td></tr>
+      <tr><td><code>functional_length_mm</code></td><td><code>WearableMeasurementLength</code></td><td>approximate: not marked internal</td></tr>
+      <tr><td><code>ball_width_mm</code>, <code>heel_width_mm</code></td><td><code>WearableMeasurementWidth</code></td><td>approximate: no zone, not marked internal</td></tr>
+      <tr><td><code>ball_girth_mm</code>, <code>instep_girth_mm</code></td><td>none</td><td>missing</td></tr>
+      <tr><td>foot <code>length_mm</code></td><td><code>BodyMeasurementFoot</code></td><td>exact</td></tr>
+      <tr><td>other foot measurements</td><td>none</td><td>missing</td></tr>
+    </table>
+    <p>Three things are missing for footwear: a way to say a measurement is <em>internal</em>, a <em>zone</em> (ball, instep, heel), and <em>girth</em>. The mapping document proposes minimal additions, aligned with ISO 19409, ISO 19410-1 and ISO 7250, and shows how to qualify existing terms in the meantime.</p>
 
     <h2>Non-goals</h2>
     <ul class="terms">
@@ -340,12 +358,13 @@ body { background: var(--limestone, #EBE8E2); font-family: var(--sans, 'Jost'), 
       <li>Do <code>internal_dimensions</code> belong on the catalog variant, or in a separate capability?</li>
       <li>May <code>foot_profile</code> travel in catalog <code>context</code>, or does buyer measurement data need its own consent path, like identity linking?</li>
       <li>May <code>vocabulary</code> reference an externally governed, paid standard, the question UCP #971 raises for print?</li>
+      <li>Should footwear measurement terms be added to schema.org and the GS1 Web Vocabulary, so that UCP carries an open vocabulary rather than defining its own?</li>
     </ol>
 
     <h2>Status and path</h2>
     <p>This is a draft published under a vendor namespace, as the UCP contribution guide recommends for emerging use cases. If a second party, a merchant or a scanning provider, wants to expose or consume these fields, the intent is to propose <code>dev.ucp.shopping.fit</code> through an Enhancement Proposal to the Shopping Tech Council. Comments are welcome in <a href="https://github.com/Universal-Commerce-Protocol/ucp/discussions/1027">UCP discussion #1027</a>.</p>
 
-    <p class="endmark">Draft 1, November 2026. Published by VSIZE, Novainvent AB, Sweden. Schema licensed under Apache 2.0, in line with UCP.</p>
+    <p class="endmark">Draft 2, December 2026. Published by VSIZE, Novainvent AB, Sweden. Schema licensed under Apache 2.0, in line with UCP.</p>
 
     <a class="backlink" href="/insights.html">← All insights</a>
 
