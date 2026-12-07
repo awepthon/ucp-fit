@@ -25,6 +25,7 @@ already read. See [`mapping/schema-org.md`](mapping/schema-org.md).
 
 | What | Here | Authoritative URL |
 |---|---|---|
+| Overview (one page) | | https://vsize.ai/ucp/ |
 | Schema | [`schemas/fit.json`](schemas/fit.json) | https://vsize.ai/ucp/schemas/fit.json |
 | Specification | [`spec/index.html`](spec/index.html) | https://vsize.ai/ucp/fit |
 | schema.org mapping | [`mapping/schema-org.md`](mapping/schema-org.md) | |
